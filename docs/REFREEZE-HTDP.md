@@ -32,17 +32,18 @@ this program to keep true.
 
 ## The trigger
 
-The monthly tripwire, `tools/nsrs_tripwire.py`, probe 5: the head of the
-`noaa-ngs/HTDP` default branch, read from GitHub's API, against the frozen
-commit above. A different head fires it (exit 1, `review/tripwire/REVIEW-NEEDED.txt`,
-a message box), the same way the NSRS probes fire. A fetch that fails or an
-answer that is not a commit is "could not check" (exit 2), never quiet.
-Also watch NGS's HTDP page, `https://geodesy.noaa.gov/TOOLS/Htdp/Htdp.shtml`,
-for a release announced there before it reaches GitHub.
+A check by hand, when the owner asks. (A monthly tripwire did this until
+2026-12-23, when it was removed at his instruction; DESIGN.md #75.) Read the
+head of the `noaa-ngs/HTDP` default branch from
+`https://api.github.com/repos/noaa-ngs/HTDP/commits/HEAD` and compare its
+`sha` with the frozen commit above. A different commit is the trigger. A
+fetch that fails, or an answer that is not a commit, is "could not check",
+never "unchanged". Also look at NGS's HTDP page,
+`https://geodesy.noaa.gov/TOOLS/Htdp/Htdp.shtml`, for a release announced
+there before it reaches GitHub.
 
-A fired tripwire means: do the steps below. Never believe the tripwire's own
-summary without the recapture - a new commit may change only the README, and
-the recapture is what says so.
+A different commit means: do the steps below. A new commit may change only
+the README, and the recapture is what says so.
 
 ## When HTDP changes, in order
 
@@ -73,8 +74,7 @@ the recapture is what says so.
    new release run through `review/wgs84-w0/check_ngs_windows_binary.py`.
 4. **Re-release consciously.** A new MCX version whose release notes state
    the HTDP version and commit it now reproduces, what moved and by how much,
-   recorded as a DESIGN.md amendment. Update `FROZEN_HTDP_COMMIT` in the
-   tripwire last, so the tripwire keeps firing until the release is done.
+   recorded as a DESIGN.md amendment.
 
 **Nothing here is a substitute for the measurement.** The difference between
 v3.6.0 and its successor at Michigan's positions is a number that must be
@@ -100,7 +100,6 @@ may name a test function after `::`.
 | `tests/fixtures/htdp_anchors.py` | 1,846 frozen TRFPOS records in 76 runs: every offered frame, both directions and the round trip, every calendar-equivalent epoch. | `review/wgs84-w0/make_anchor_fixture.py` | `tests/test_htdp.py::test_the_generator_reproduces_the_fixture_byte_for_byte` |
 | `tests/fixtures/htdp_near_tie_anchors.py` | 382 near-tie, window-edge and gate-1 records, each within an ulp or so of HTDP's rounding or of the window's edge. | `review/wgs84-w0/make_near_tie_anchors.py` | `tests/test_htdp.py::test_the_near_tie_generator_reproduces_its_fixture_byte_for_byte` |
 | `tests/fixtures/htdp_w3_anchors.py` | Interim gate 1's L5 position in all five frames, both ways, at 2025-06-15. | `review/wgs84-w3/make_w3_anchors.py` | `tests/test_job_wgs84.py` |
-| `tools/nsrs_tripwire.py` | The frozen commit the HTDP probe compares the default-branch head against. Updated LAST, at the re-release. | `michspc/spc/htdp_data.py` | `tests/test_nsrs_tripwire.py::test_the_frozen_htdp_commit_is_the_commit_the_program_transcribes` |
 
 ## The frozen captures those artifacts were read from
 

@@ -54,26 +54,31 @@ rankings; and the H3/H4 design in `docs/PLAN-nsrs-modernization.md`
 (helmert.py, the frames-transformation registry, the two-pivot
 PointConversion) — all verified against the code at 0.6.4/H2.
 
-## The tripwire runs itself monthly
+## Checking whether NGS has published (by hand)
 
-`tools/nsrs_tripwire.py` re-runs the frozen probes (the NATRF2022 REST
-token, the NAPGD2022 vertical token, geoid model id 15, the noaa-ngs
-GitHub repo count, and - since the WGS 84 build - the noaa-ngs/HTDP
-default-branch head, whose obligation is `docs/REFREEZE-HTDP.md`, not this
-file) on the 1st of each month at 09:07 via the Windows
-scheduled task **"MCX NSRS tripwire"** (registered on the owner's machine
-2026-08-29; `schtasks /Query /TN "MCX NSRS tripwire"` shows it). Quiet
-months write a dated line under `review/tripwire/`; any change writes
-`review/tripwire/REVIEW-NEEDED.txt` and shows a message box. A fired
-tripwire means: re-run the capture harnesses below, then reopen per the
-conditions — never believe the tripwire's own summary without recapture.
+Nothing checks this automatically. The monthly tripwire that did was removed
+on 2026-12-23 at the owner's instruction (DESIGN.md #75); he asks when he
+wants to know. Its last run, 2026-12-01, found nothing changed. Whoever is
+asked checks these, and "unchanged" means the answer shown, not a failed or
+unreadable fetch:
+
+| What | Where | Unchanged answer |
+| --- | --- | --- |
+| Frame bridge | `https://geodesy.noaa.gov/api/ncat/llh?lat=43.0&lon=-84.5&inDatum=NAD83(2011)&outDatum=NATRF2022` | `Invalid outputDatum` |
+| NAPGD2022 heights | `https://geodesy.noaa.gov/api/ncat/llh?lat=43.0&lon=-84.5&inDatum=NAD83(2011)&outDatum=NAD83(2011)&orthoHt=200.0&inVertDatum=NAVD88&outVertDatum=NAPGD2022` | `Invalid output vertical Datum` |
+| GEOID2022 service | `https://geodesy.noaa.gov/api/geoid/ght?lat=43.0&lon=-84.5&model=15` | `No suitable Geoid model found` |
+| Developer test dataset | `https://api.github.com/orgs/noaa-ngs/repos?per_page=100` | 9 repositories |
+
+HTDP has its own check, in `docs/REFREEZE-HTDP.md`. If any answer has
+changed, re-run the capture harnesses below, then reopen per the conditions;
+never act on the changed answer alone.
 
 ## Conditions to reopen — check these, in order
 
 1. NGS publishes the transformation: the developer test dataset on
    github.com/noaa-ngs, or published parameter sets, or an NCAT REST API
    accepting NATRF2022 tokens (re-run the frozen probe matrix in
-   review/nsrs-n0/capture_ncat_beta.py — the refusals are the tripwire).
+   review/nsrs-n0/capture_ncat_beta.py — those refusals are the signal).
 2. Then: freeze new anchors, discriminate the composition against them
    (the experiment script is the template), and execute the plan's H3/H4
    packages as designed, under the standing gate discipline.

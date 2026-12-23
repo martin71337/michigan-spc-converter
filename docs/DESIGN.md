@@ -621,6 +621,18 @@ gateless cadence does not apply here). The horizontal work packages H1–H6
 proceed per the plan; the first code lands only after this amendment, which
 is the H0 exit condition.
 
+### #75 — 2026-12-23 — Owner: the monthly tripwire is removed
+
+**The owner's instruction:** "remove the tripwire. i will just periodicly
+ask". The Windows scheduled task "MCX NSRS tripwire" is unregistered from his
+machine, and `tools/nsrs_tripwire.py` and `tests/test_nsrs_tripwire.py` are
+deleted. **Nothing now watches NGS automatically.** The two deferrals (#61,
+#62) and the HTDP re-freeze obligation (#70) stand unchanged; only the
+automatic check is gone. What it asked, and the answer that means
+"unchanged", is written down for checking by hand in
+`docs/DEFERRED-NATRF2022-BRIDGE.md` and `docs/REFREEZE-HTDP.md`. The dated
+records in `review/tripwire/` stay as history. No shipped code changed.
+
 ### #74 — 2026-11-01 — 0.9.0 on the release machine: the panel's wrap cap, two LF inputs
 
 **The owner's instruction:** cut the release for the cloud session's #72/#73

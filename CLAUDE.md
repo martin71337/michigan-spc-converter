@@ -76,6 +76,10 @@ WGS 84 / PPP dataset, and the clean-profile install proof (METHOD.md §6).
 owner's instruction: he asks when he wants to know. Mentions of it below are
 history. To check, use the table in `docs/DEFERRED-NATRF2022-BRIDGE.md` and
 the trigger section of `docs/REFREEZE-HTDP.md`.
+**NGS now offers NAD 83(2011) to NATRF2022 grids in beta** (Nadcon6 download
+on `https://beta.ngs.noaa.gov/NCAT/`, dated 2026-07-31), which the tripwire
+missed. Statements below that NGS publishes no such transformation are
+history. Not tested, not built; the owner has not decided.
 
 ## Superseded status: 0.9.0 in flight - EPSG labels, UTM, the refusal round; U0-U6 and the closing gate done (2026-10-30)
 

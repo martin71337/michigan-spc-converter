@@ -6,12 +6,23 @@ Authority: DESIGN.md **#62**; the measurements:
 `review/nsrs-h3-recon/EXPERIMENT-FRAME-COMPOSITION.md` (as corrected),
 `review/nsrs-h3-recon/ifdm/`, `review/nsrs-h1-anchors/P05-PROBE.md`.
 
+> **UPDATE 2026-12-23: NGS has now published transformation grids, in beta.**
+> The beta NCAT page, `https://beta.ngs.noaa.gov/NCAT/`, offers "Download
+> Nadcon6 Grids" (`Nadcon6.zip`) under Downloads. Its listing includes grids
+> from NAD 83(2011) epoch 2010.00 to NATRF2022 epoch 2020.00, for example
+> `nad83_2011.natrf2022_2020.conus.lats.trn.20260731.le.b` (dated
+> 2026-07-31). The monthly tripwire never looked there, so its December 1
+> "quiet" was wrong on this point. The grids have not been tested against
+> the frozen NCAT anchors, and whether to build on beta grids is the owner's
+> decision, not yet made. Reasons 1 and 3 below are the record as measured in
+> August, not the present state.
+
 ## What is deferred
 
 Converting coordinates BETWEEN the two frames — NAD 83(2011) jobs onto
 SPCS2022 zones and back, and NAD 83 ⇄ NATRF2022 geodetic. A cross-frame
-selection refuses, naming the reason: NGS has not published the
-transformation.
+selection refuses. (The refusal's wording, that NGS has not published the
+transformation, dates from August; see the update above.)
 
 ## What is NOT deferred
 
@@ -22,7 +33,8 @@ every factor on every zone.
 
 ## Why — measured 2026-08-28/29
 
-1. **NGS publishes no transformation parameters.** NCAT's values are
+1. **NGS published no transformation parameters that we found** (superseded
+   by the update above). NCAT's values are
    server-side (proven to the level of parsing the offline tool's compiled
    classes — the Helmert beans deserialize server data; no parameter
    resource ships; the offline readme says "This version does not support
@@ -58,12 +70,16 @@ PointConversion) — all verified against the code at 0.6.4/H2.
 
 Nothing checks this automatically. The monthly tripwire that did was removed
 on 2026-12-23 at the owner's instruction (DESIGN.md #75); he asks when he
-wants to know. Its last run, 2026-12-01, found nothing changed. Whoever is
+wants to know. Its last run, 2026-12-01, reported nothing changed, but it did
+not look at the beta NCAT downloads (the first row below). Whoever is
 asked checks these, and "unchanged" means the answer shown, not a failed or
 unreadable fetch:
 
 | What | Where | Unchanged answer |
 | --- | --- | --- |
+| Frame grids, beta | `https://beta.ngs.noaa.gov/NCAT/`, Downloads, "Download Nadcon6 Grids" (`Nadcon6.zip`): list the `nad83_2011.natrf2022_2020.*` files | File dates of `20260731`; a later date means NGS reissued them |
+| Height grids, beta | Same page, the "Vertcon4 grids" download ("needed for geopotential datum transformation") | Not yet known: seen on the page 2026-12-23, contents not examined |
+| Frame grids, official | `https://geodesy.noaa.gov/NCAT/`, the same downloads | Offers Nadcon5 and Vertcon3 only (seen 2026-12-23); Nadcon6 appearing here is the official release |
 | Frame bridge | `https://geodesy.noaa.gov/api/ncat/llh?lat=43.0&lon=-84.5&inDatum=NAD83(2011)&outDatum=NATRF2022` | `Invalid outputDatum` |
 | NAPGD2022 heights | `https://geodesy.noaa.gov/api/ncat/llh?lat=43.0&lon=-84.5&inDatum=NAD83(2011)&outDatum=NAD83(2011)&orthoHt=200.0&inVertDatum=NAVD88&outVertDatum=NAPGD2022` | `Invalid output vertical Datum` |
 | GEOID2022 service | `https://geodesy.noaa.gov/api/geoid/ght?lat=43.0&lon=-84.5&model=15` | `No suitable Geoid model found` |
@@ -75,7 +91,8 @@ never act on the changed answer alone.
 
 ## Conditions to reopen — check these, in order
 
-1. NGS publishes the transformation: the developer test dataset on
+1. NGS publishes the transformation: the Nadcon6 grids (**in beta now**, see
+   the update at the top; the owner decides whether beta is enough), the developer test dataset on
    github.com/noaa-ngs, or published parameter sets, or an NCAT REST API
    accepting NATRF2022 tokens (re-run the frozen probe matrix in
    review/nsrs-n0/capture_ncat_beta.py — those refusals are the signal).
@@ -84,5 +101,4 @@ never act on the changed answer alone.
    packages as designed, under the standing gate discipline.
 
 **Do not remove this file until that work ships.** Release notes in the
-interim state that cross-datum conversion awaits NGS's publication of the
-transformation.
+interim state that cross-datum conversion is not offered, and why.

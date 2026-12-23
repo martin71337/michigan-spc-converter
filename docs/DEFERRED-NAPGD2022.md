@@ -85,8 +85,8 @@ the new vertical datum**.
 
 1. NGS publishes a NAVD 88 ↔ NAPGD2022 transformation product (grid or
    service), OR NCAT accepts the vertical-datum tokens. (Re-run
-   `review/nsrs-n0/capture_ncat_beta.py`'s REST matrix — the refusals are
-   the tripwire.)
+   `review/nsrs-n0/capture_ncat_beta.py`'s REST matrix — those refusals
+   are the signal. Nothing checks automatically: DESIGN.md #75.)
 2. An oracle for GEOID2022 exists: a geoid API model id, a computation
    service, more test points, or NGS reference source for the bicubic.
 3. Then: execute the plan's N-packages (N1–N5 vertical items) as written,

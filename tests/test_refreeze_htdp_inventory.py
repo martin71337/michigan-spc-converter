@@ -3,7 +3,7 @@
 MCX's WGS 84 and ITRF conversions reproduce NGS's HTDP v3.6.0, one commit of
 it, and everything that holds them to it - the transcribed constants, the
 frozen anchors, the job record's measured figures, the frozen bundle's own
-anchor, the tripwire's frozen value - was taken from that commit. When NGS
+anchor - was taken from that commit. When NGS
 publishes another, every one of those must be recaptured
 (``docs/REFREEZE-HTDP.md``). This module is the half of that obligation that
 cannot be forgotten: it reads the tree and the document and requires them to
@@ -37,8 +37,8 @@ HTDP_TOKEN = htdp_data.HTDP_COMMIT
 
 SCANNED_ROOTS = ("michspc", "tests/fixtures", "tools")
 """Where an HTDP-derived artifact may live: the shipped program, the frozen
-NGS truth the suite holds it to, and the tools - the tripwire carries the
-frozen commit it watches. ``review/`` is deliberately NOT scanned: it holds
+NGS truth the suite holds it to, and the tools (none
+carries the commit today). ``review/`` is deliberately NOT scanned: it holds
 NGS's source, the captures of its binary, and the harnesses that re-create
 them, named in the document's second table."""
 
@@ -98,7 +98,7 @@ def test_the_checklist_exists_and_states_the_four_steps():
     assert "DESIGN.md **#70**" in document
     assert "docs/PLAN-wgs84.md" in document
     assert "## The trigger" in document
-    assert "tools/nsrs_tripwire.py" in document
+    assert "https://api.github.com/repos/noaa-ngs/HTDP/commits/HEAD" in document
     for step in (
         "1. **Recapture W0 with `review/wgs84-w0/drive_htdp.py`.**",
         "2. **Regenerate the fixtures with their generators.**",
@@ -116,9 +116,8 @@ def test_every_path_the_checklist_names_exists():
         match.split()[0]
         for match in _BACKTICKED.findall(document)
         if match.startswith(("review/", "docs/", "tests/", "michspc/", "tools/"))
-        # Written by the tripwire when it fires, and a placeholder for the
-        # next release's source directory: neither exists until then.
-        and not match.startswith("review/tripwire/")
+        # A placeholder for the next release's source directory: it does not
+        # exist until then.
         and "<" not in match
         and "*" not in match  # the scanned roots, as globs
     }
@@ -183,7 +182,7 @@ def test_the_artifacts_actually_expected_today_are_all_there():
 
     The HTDP surface as of W6: the transcription (constants and arithmetic),
     the frame registry, the job record's measured figures, the bundle's own
-    anchor, the three fixtures and the tripwire. A tenth is fine - it must be
+    anchor and the three fixtures. A ninth is fine - it must be
     listed - but these disappearing would mean the scan stopped working.
     """
     assert tagged_files(REPO_ROOT) >= {
@@ -195,7 +194,6 @@ def test_the_artifacts_actually_expected_today_are_all_there():
         "tests/fixtures/htdp_anchors.py",
         "tests/fixtures/htdp_near_tie_anchors.py",
         "tests/fixtures/htdp_w3_anchors.py",
-        "tools/nsrs_tripwire.py",
     }
 
 

@@ -72,6 +72,11 @@ fallback font; the cap is 64 and pinned against every registry label.
 **Still human:** one real UTM job against a known coordinate, one real
 WGS 84 / PPP dataset, and the clean-profile install proof (METHOD.md §6).
 
+**The monthly NGS tripwire is REMOVED (2026-12-23, DESIGN.md #75)**, at the
+owner's instruction: he asks when he wants to know. Mentions of it below are
+history. To check, use the table in `docs/DEFERRED-NATRF2022-BRIDGE.md` and
+the trigger section of `docs/REFREEZE-HTDP.md`.
+
 ## Superseded status: 0.9.0 in flight - EPSG labels, UTM, the refusal round; U0-U6 and the closing gate done (2026-10-30)
 
 **Read `docs/PLAN-utm-epsg.md` and DESIGN.md #72 and #73 before touching this
@@ -316,8 +321,7 @@ per-kind records, the owner's graying/separators round, the stale-icon
 guard. Suite **3,754** + the release-number skip, both modes. **The two
 deferrals stand with their tripwires**
 (`docs/DEFERRED-NAPGD2022.md`, `docs/DEFERRED-NATRF2022-BRIDGE.md`; the
-monthly Windows task "MCX NSRS tripwire" probes NGS on the 1st, 09:07,
-StartWhenAvailable set). **Still human:** the clean-profile install proof
+monthly Windows task "MCX NSRS tripwire" was removed 2026-12-23, #75). **Still human:** the clean-profile install proof
 (METHOD.md §6) and field validation of the new surfaces before sealed work
 leans on them (the #59 pattern). At NGS's official release:
 `docs/REFREEZE-NSRS.md` governs — re-capture everything, full gate cycle,

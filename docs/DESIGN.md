@@ -633,6 +633,13 @@ automatic check is gone. What it asked, and the answer that means
 `docs/DEFERRED-NATRF2022-BRIDGE.md` and `docs/REFREEZE-HTDP.md`. The dated
 records in `review/tripwire/` stay as history. No shipped code changed.
 
+**What the tripwire missed, found the same day:** NGS's beta NCAT page offers
+Nadcon6 grids from NAD 83(2011) epoch 2010.00 to NATRF2022 epoch 2020.00,
+dated 2026-07-31. No probe looked at that page's downloads. The hand check
+now starts there. #62's evidence stands as measured in August, but its
+statement that NGS has published nothing no longer holds for beta. The hold
+itself stays until the owner decides.
+
 ### #74 — 2026-11-01 — 0.9.0 on the release machine: the panel's wrap cap, two LF inputs
 
 **The owner's instruction:** cut the release for the cloud session's #72/#73
